@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Study Dashboard — Cloud Sync Ready</title>
+  <style>
+    :root {
+      --bg-color: #f4f1ea;
+      --card-bg: #fcfbf7;
+      --text-main: #2c2a25;
+      --text-muted: #6e685f;
+      --primary: #526e53;
+      --primary-hover: #415842;
+      --primary-soft: #e6ede6;
+      --accent-secondary: #b86b4b;
+      --track-bg: #e5dfd3;
+      --border: #dcd5c7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      line-height: 1.5;
+      padding: 1.5rem;
+    }
+
+    .dashboard { max-width: 1120px; margin: 0 auto; }
+
+    /* Auth Card */
+    .auth-wrapper {
+      max-width: 420px;
+      margin: 3rem auto;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 2rem;
+      box-shadow: 0 2px 8px rgba(44, 42, 37, 0.06);
+    }
+
+    .auth-wrapper h1 { font-size: 1.5rem; margin-bottom: 0.4rem; }
+    .auth-wrapper p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1.5rem; }
+
+    .field { margin-bottom: 1rem; }
+    .field label { display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.35rem; }
+    .field input {
+      width: 100%;
+      padding: 0.65rem 0.8rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-color);
+      color: var(--text-main);
+      font-size: 0.95rem;
+    }
+
+    .auth-actions { display: flex; gap: 0.6rem; margin-top: 1.25rem; }
+    .auth-actions .btn { flex: 1; }
+    .auth-status { margin-top: 0.9rem; font-size: 0.85rem; color: var(--accent-secondary); min-height: 1.2em; }
+
+    /* App Header */
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-right { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; }
+    .user-pill {
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+    }
+
+    .nav-tabs {
+      display: inline-flex;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.25rem;
+      gap: 0.25rem;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .nav-btn.active { background: var(--primary); color: #ffffff; }
+    .view { display: none; }
+    .view.active { display: block; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      box-shadow: 0 2px 6px rgba(44, 42, 37, 0.04);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .btn {
+      padding: 0.55rem 1.15rem;
+      background-color: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .btn:hover { background-color: var(--primary-hover); }
+    .btn-secondary { background-color: var(--track-bg); color: var(--text-main); }
+    .btn-secondary:hover { background-color: var(--border); }
+
+    .progress-group { margin-bottom: 1.15rem; }
+    .progress-label { display: flex; justify-content: space-between; font-size: 0.9rem; font-weight: 500; margin-bottom: 0.4rem; }
+    .progress-track { width: 100%; height: 10px; background: var(--track-bg); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--primary); border-radius: 999px; transition: width 0.3s ease; }
+    .progress-fill.terracotta { background: var(--accent-secondary); }
+
+    .add-task-form { display: flex; gap: 0.5rem; margin-bottom: 1.1rem; }
+    .add-task-form input {
+      flex: 1;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg-color);
+      color: var(--text-main);
+    }
+
+    .task-list, .saved-list { list-style: none; }
+    .task-item, .saved-item {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .task-item:last-child, .saved-item:last-child { border-bottom: none; }
+    .task-item label { flex: 1; cursor: pointer; }
+    .task-item input:checked + label { text-decoration: line-through; color: var(--text-muted); }
+
+    .delete-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      cursor: pointer;
+    }
+
+    .hero-affirmation {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 2rem;
+    }
+
+    .quote-text { font-size: 1.4rem; font-weight: 600; margin: 0.75rem 0; }
+    .quote-subtext { color: var(--text-muted); margin-bottom: 1.5rem; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <!-- LOGIN / ACCOUNT SCREEN -->
+  <section id="auth-screen" class="auth-wrapper">
+    <h1>Study Account Login</h1>
+    <p>Sign in with your username/handle and password to access your study state across devices.</p>
+
+    <form id="auth-form">
+      <div class="field">
+        <label for="username-input">Username (or Email)</label>
+        <input type="text" id="username-input" placeholder="e.g. mansi_study" required autocomplete="username">
+      </div>
+      <div class="field">
+        <label for="password-input">Password</label>
+        <input type="password" id="password-input" placeholder="Enter your password" required autocomplete="current-password">
+      </div>
+      <div class="auth-actions">
+        <button type="submit" id="login-btn" class="btn">Log In</button>
+        <button type="button" id="register-btn" class="btn btn-secondary">Create Account</button>
+      </div>
+      <div class="auth-status" id="auth-status"></div>
+    </form>
+  </section>
+
+  <!-- MAIN DASHBOARD -->
+  <div id="app-screen" class="dashboard hidden">
+    <header>
+      <div>
+        <h1>Study Dashboard</h1>
+        <p>Long-term study tracker with per-account state.</p>
+      </div>
+      <div class="header-right">
+        <span class="user-pill" id="active-user-badge"></span>
+        <nav class="nav-tabs">
+          <button type="button" class="nav-btn active" data-view="dashboard-view">Dashboard</button>
+          <button type="button" class="nav-btn" data-view="affirmation-view">Affirmations</button>
+        </nav>
+        <button type="button" id="logout-btn" class="btn btn-secondary">Log Out</button>
+      </div>
+    </header>
+
+    <div id="dashboard-view" class="view active">
+      <main class="grid">
+        <section class="card">
+          <h2>Daily Progress</h2>
+          <div class="progress-group">
+            <div class="progress-label">
+              <span>Daily Checklist Completion</span>
+              <span id="daily-progress-text">0%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="daily-progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card">
+          <h2>Study Checklist</h2>
+          <form class="add-task-form" id="add-task-form">
+            <input type="text" id="new-task-input" placeholder="Add a study goal..." required>
+            <button type="submit" class="btn">Add</button>
+          </form>
+          <ul class="task-list" id="task-list"></ul>
+        </section>
+      </main>
+    </div>
+
+    <div id="affirmation-view" class="view">
+      <section class="hero-affirmation">
+        <p class="quote-text" id="affirmation-text">
+          Steady daily effort compounds over years, not just single study sessions.
+        </p>
+        <p class="quote-subtext">Saved affirmations stay tied to your account.</p>
+        <button type="button" id="save-aff-btn" class="btn">Save Affirmation</button>
+        <ul class="saved-list" id="saved-aff-list" style="margin-top: 1.25rem;"></ul>
+      </section>
+    </div>
+  </div>
+
+  <script>
+    /* =====================================================================
+       CLOUD SYNC ADAPTER
+       Replace loadFromCloud() / saveToCloud() with Supabase or Firebase calls
+       so your data syncs across all devices for 5–6+ years.
+       ===================================================================== */
+    const cloudAdapter = {
+      async loadState(username) {
+        const raw = localStorage.getItem(`study_account_state_${username}`);
+        return raw ? JSON.parse(raw) : {
+          tasks: [
+            { id: 1, text: 'Review core algorithms notes', completed: false },
+            { id: 2, text: 'Solve 3 practice problems', completed: false }
+          ],
+          savedAffirmations: [
+            'Steady daily effort compounds over years, not just single study sessions.'
+          ]
+        };
+      },
+      async saveState(username, state) {
+        localStorage.setItem(`study_account_state_${username}`, JSON.stringify(state));
+      }
+    };
+
+    const ACCOUNTS_KEY = 'study_local_accounts_v1';
+    const SESSION_KEY = 'study_active_session_v1';
+
+    let currentUser = null;
+    let userState = { tasks: [], savedAffirmations: [] };
+
+    const authScreen = document.getElementById('auth-screen');
+    const appScreen = document.getElementById('app-screen');
+    const authForm = document.getElementById('auth-form');
+    const usernameInput = document.getElementById('username-input');
+    const passwordInput = document.getElementById('password-input');
+    const registerBtn = document.getElementById('register-btn');
+    const authStatus = document.getElementById('auth-status');
+    const activeUserBadge = document.getElementById('active-user-badge');
+    const logoutBtn = document.getElementById('logout-btn');
+
+    function getAccounts() {
+      return JSON.parse(localStorage.getItem(ACCOUNTS_KEY)) || {};
+    }
+
+    function saveAccounts(accounts) {
+      localStorage.setItem(ACCOUNTS_KEY, JSON.stringify(accounts));
+    }
+
+    async function hashPassword(password) {
+      const data = new TextEncoder().encode(password);
+      const digest = await crypto.subtle.digest('SHA-256', data);
+      return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+
+    async function enterApp(username) {
+      currentUser = username;
+      localStorage.setItem(SESSION_KEY, username);
+      activeUserBadge.textContent = `@${username}`;
+      userState = await cloudAdapter.loadState(username);
+      authScreen.classList.add('hidden');
+      appScreen.classList.remove('hidden');
+      renderAll();
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const username = usernameInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      const accounts = getAccounts();
+      const hash = await hashPassword(password);
+
+      if (!accounts[username] || accounts[username].hash !== hash) {
+        authStatus.textContent = 'Invalid username or password on this device.';
+        return;
+      }
+
+      authStatus.textContent = '';
+      await enterApp(username);
+    });
+
+    registerBtn.addEventListener('click', async () => {
+      const username = usernameInput.value.trim().toLowerCase();
+      const password = passwordInput.value;
+      if (!username || password.length < 6) {
+        authStatus.textContent = 'Choose a username and a password of at least 6 characters.';
+        return;
+      }
+
+      const accounts = getAccounts();
+      if (accounts[username]) {
+        authStatus.textContent = 'That username already exists.';
+        return;
+      }
+
+      accounts[username] = { hash: await hashPassword(password) };
+      saveAccounts(accounts);
+      authStatus.textContent = '';
+      await enterApp(username);
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      currentUser = null;
+      localStorage.removeItem(SESSION_KEY);
+      appScreen.classList.add('hidden');
+      authScreen.classList.remove('hidden');
+      passwordInput.value = '';
+    });
+
+    /* Navigation */
+    document.querySelectorAll('.nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === btn.dataset.view));
+      });
+    });
+
+    /* Tasks & Affirmations */
+    const taskForm = document.getElementById('add-task-form');
+    const taskInput = document.getElementById('new-task-input');
+    const taskList = document.getElementById('task-list');
+    const dailyProgressText = document.getElementById('daily-progress-text');
+    const dailyProgressFill = document.getElementById('daily-progress-fill');
+    const affirmationText = document.getElementById('affirmation-text');
+    const saveAffBtn = document.getElementById('save-aff-btn');
+    const savedAffList = document.getElementById('saved-aff-list');
+
+    async function persistState() {
+      if (!currentUser) return;
+      await cloudAdapter.saveState(currentUser, userState);
+      renderAll();
+    }
+
+    function renderAll() {
+      taskList.innerHTML = '';
+      userState.tasks.forEach(task => {
+        const li = document.createElement('li');
+        li.className = 'task-item';
+
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = task.completed;
+        cb.addEventListener('change', async () => {
+          task.completed = cb.checked;
+          await persistState();
+        });
+
+        const label = document.createElement('label');
+        label.textContent = task.text;
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'delete-btn';
+        del.innerHTML = '&times;';
+        del.addEventListener('click', async () => {
+          userState.tasks = userState.tasks.filter(t => t.id !== task.id);
+          await persistState();
+        });
+
+        li.append(cb, label, del);
+        taskList.appendChild(li);
+      });
+
+      const total = userState.tasks.length;
+      const done = userState.tasks.filter(t => t.completed).length;
+      const pct = total ? Math.round((done / total) * 100) : 0;
+      dailyProgressText.textContent = `${pct}%`;
+      dailyProgressFill.style.width = `${pct}%`;
+      dailyProgressFill.classList.toggle('terracotta', pct < 50 && total > 0);
+
+      savedAffList.innerHTML = '';
+      userState.savedAffirmations.forEach((quote, idx) => {
+        const li = document.createElement('li');
+        li.className = 'saved-item';
+        const span = document.createElement('span');
+        span.textContent = quote;
+        span.style.flex = '1';
+
+        const del = document.createElement('button');
+        del.type = 'button';
+        del.className = 'delete-btn';
+        del.innerHTML = '&times;';
+        del.addEventListener('click', async () => {
+          userState.savedAffirmations.splice(idx, 1);
+          await persistState();
+        });
+
+        li.append(span, del);
+        savedAffList.appendChild(li);
+      });
+    }
+
+    taskForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const text = taskInput.value.trim();
+      if (!text) return;
+      userState.tasks.push({ id: Date.now(), text, completed: false });
+      taskInput.value = '';
+      await persistState();
+    });
+
+    saveAffBtn.addEventListener('click', async () => {
+      const q = affirmationText.textContent.trim();
+      if (!userState.savedAffirmations.includes(q)) {
+        userState.savedAffirmations.unshift(q);
+        await persistState();
+      }
+    });
+
+    const savedSession = localStorage.getItem(SESSION_KEY);
+    if (savedSession) {
+      enterApp(savedSession);
+    }
+  </script>
+</body>
+</html>
