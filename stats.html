@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111412" />
+  <title>Study Studio — Stats</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="app.js?v=1" defer></script>
+</head>
+<body data-page="stats">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- header + navigation are added here by app.js -->
+    <div id="shell"></div>
+
+    <main class="page">
+      <div class="grid-3" id="stats-cards"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2>Focus Minutes (last 7 days)</h2>
+          <div class="bars" id="chart-focus"></div>
+        </div>
+        <div class="card">
+          <h2>Tasks Completed (last 7 days)</h2>
+          <div class="bars" id="chart-tasks"></div>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Workout Minutes (last 7 days)</h2>
+        <div class="bars" id="chart-workout"></div>
+        <p class="muted" style="margin-top:10px;">Agar minutes nahi daale to workout ke din ek chhoti bar dikhegi.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111412" />
+  <title>Study Studio — Tasks</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="app.js?v=1" defer></script>
+</head>
+<body data-page="tasks">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- header + navigation are added here by app.js -->
+    <div id="shell"></div>
+
+    <main class="page">
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px;">
+          <h2 style="margin:0;">Study Checklist</h2>
+          <span id="tasks-page-badge" class="pill">0% done</span>
+        </div>
+        <div class="row">
+          <input type="text" id="task-input" placeholder="Add a new study task..." style="flex:1; min-width:0;" />
+          <button id="btn-add-task">Add Task</button>
+        </div>
+        <ul class="tasks" id="task-list"></ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

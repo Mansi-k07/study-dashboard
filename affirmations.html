@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111412" />
+  <title>Study Studio — Affirmations</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="app.js?v=1" defer></script>
+</head>
+<body data-page="affirm">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- header + navigation are added here by app.js -->
+    <div id="shell"></div>
+
+    <main class="page">
+      <div class="card">
+        <h2>Daily Affirmation</h2>
+        <div class="row" style="margin-bottom:14px;">
+          <select id="mood-select" aria-label="Mood">
+            <option value="focused">Focused</option>
+            <option value="steady">Steady</option>
+            <option value="tired">Tired</option>
+          </select>
+          <button id="btn-new-quote" class="secondary">New Affirmation</button>
+          <button id="btn-fav-quote" class="secondary" type="button">♡ Save</button>
+        </div>
+        <div class="quote-box" id="affirmation-text"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>Saved Favorites</h2>
+          <p class="muted">Jo affirmations tumhe pasand aayi, yahan save hoti hain.</p>
+          <ul class="list" id="fav-list"></ul>
+        </div>
+        <div class="card">
+          <h2>My Own Affirmations</h2>
+          <p class="muted">Apni khud ki line likho. Ye random affirmations mein bhi aayengi.</p>
+          <div class="row" style="margin-top:10px;">
+            <input type="text" id="custom-aff-input" placeholder="e.g., I am getting better every day" style="flex:1; min-width:0;" maxlength="200" />
+            <button id="btn-add-custom">Add</button>
+          </div>
+          <ul class="list" id="custom-list"></ul>
+        </div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

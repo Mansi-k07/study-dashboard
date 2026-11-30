@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111412" />
+  <title>Study Studio — Journal</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="app.js?v=1" defer></script>
+</head>
+<body data-page="journal">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- header + navigation are added here by app.js -->
+    <div id="shell"></div>
+
+    <main class="page">
+      <div class="card">
+        <div class="topbar" style="margin-bottom:12px;">
+          <h2 style="margin:0;" id="journal-heading">Today's Journal</h2>
+          <input type="date" id="journal-date" aria-label="Journal date" />
+        </div>
+        <textarea id="journal-text" rows="10" style="width:100%;" placeholder="Aaj kya padha? Kya samajh nahi aaya? Kaisa feel ho raha hai? Sab yahan likho..."></textarea>
+        <div class="topbar" style="margin-top:10px;">
+          <span class="muted" id="journal-count">0 words</span>
+          <button id="btn-journal-delete" class="danger" type="button">Delete this entry</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>Past Entries</h2>
+        <ul class="list" id="journal-list"></ul>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

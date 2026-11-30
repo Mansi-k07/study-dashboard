@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111412" />
+  <title>Study Studio — Profile</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="app.js?v=1" defer></script>
+</head>
+<body data-page="profile">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- header + navigation are added here by app.js -->
+    <div id="shell"></div>
+
+    <main class="page">
+      <div class="card">
+        <h2>Profile</h2>
+        <p class="muted" id="profile-email">Not logged in</p>
+        <p class="nick" id="profile-nick" style="margin-top:8px;"></p>
+        <label for="profile-name" class="muted field-label">Display name</label>
+        <div class="row">
+          <input type="text" id="profile-name" placeholder="Your name" maxlength="40" style="flex:1; min-width:0;" />
+          <button id="btn-save-name">Save Name</button>
+        </div>
+        <div class="msg" id="profile-name-msg"></div>
+      </div>
+
+      <div class="card">
+        <h2>Change Password</h2>
+        <p class="muted" id="pw-hint">Password badalne ke liye pehle login karo.</p>
+        <label for="pw-new" class="muted field-label">New password</label>
+        <input type="password" id="pw-new" placeholder="At least 6 characters" autocomplete="new-password" style="width:100%; max-width:420px;" />
+        <label for="pw-confirm" class="muted field-label">Confirm new password</label>
+        <input type="password" id="pw-confirm" placeholder="Type it again" autocomplete="new-password" style="width:100%; max-width:420px;" />
+        <div style="margin-top:14px;">
+          <button id="btn-change-pw">Change Password</button>
+        </div>
+        <div class="msg" id="pw-msg"></div>
+      </div>
+    </main>
+  </div>
+</body>
+</html>

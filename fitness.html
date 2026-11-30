@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111412" />
+  <title>Study Studio — Fitness</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="app.js?v=1" defer></script>
+</head>
+<body data-page="fitness">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- header + navigation are added here by app.js -->
+    <div id="shell"></div>
+
+    <main class="page">
+      <div class="card">
+        <div class="streak-hero">
+          <div class="streak-flame" id="fit-flame">🔥</div>
+          <div class="streak-num" id="fit-streak">0</div>
+          <div class="muted">day workout streak</div>
+          <div class="nick" id="fit-nick"></div>
+        </div>
+        <div class="progress-bar" style="margin-top:16px;"><div class="progress-fill" id="fit-progress"></div></div>
+        <p class="muted" id="fit-next" style="margin-top:8px; text-align:center;"></p>
+      </div>
+
+      <div class="card">
+        <h2>Aaj ka Workout</h2>
+        <div class="row" style="margin-bottom:14px;">
+          <select id="wk-type" aria-label="Workout type">
+            <option>Running</option>
+            <option>Gym</option>
+            <option>Yoga</option>
+            <option>Walking</option>
+            <option>Home workout</option>
+            <option>Sports</option>
+            <option>Cycling</option>
+          </select>
+          <input type="number" id="wk-mins" min="0" max="600" placeholder="Minutes (optional)" style="width:170px;" />
+        </div>
+        <button id="btn-workout" class="big-btn" type="button">💪 Workout Done!</button>
+        <div class="topbar" style="margin-top:10px;">
+          <span class="muted" id="fit-msg"></span>
+          <button id="btn-undo-workout" class="secondary small hidden" type="button">Undo today</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Badges &amp; Nicknames</h2>
+        <div class="badge-grid" id="badge-grid"></div>
+      </div>
+
+      <div class="card">
+        <div class="topbar">
+          <h2 style="margin:0;">Last 28 Days</h2>
+          <span class="pill" id="fit-total-pill">0 workouts</span>
+        </div>
+        <div class="heat" id="heat-grid"></div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Badge celebration popup -->
+  <div id="celebrate" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="overlay-card">
+      <div class="big-emoji" id="cel-emoji"></div>
+      <div class="muted">New badge unlocked!</div>
+      <h2 id="cel-title"></h2>
+      <p class="muted" id="cel-line"></p>
+      <button id="cel-close" type="button">Let's go 🔥</button>
+    </div>
+  </div>
+</body>
+</html>

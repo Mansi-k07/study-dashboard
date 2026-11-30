@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#111412" />
+  <title>Study Studio — Focus Timer</title>
+  <link rel="stylesheet" href="style.css?v=1" />
+  <script src="app.js?v=1" defer></script>
+</head>
+<body data-page="timer">
+  <div class="ambient" aria-hidden="true">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
+
+  <div class="app">
+    <!-- header + navigation are added here by app.js -->
+    <div id="shell"></div>
+
+    <main class="page">
+      <div class="card timer-box">
+        <h2>Pomodoro Focus Timer</h2>
+        <p class="muted" style="margin-bottom:14px;">Select a session length and stay locked in</p>
+        <div class="row" style="justify-content:center;">
+          <button class="secondary mode-btn active" data-mins="25" data-kind="focus">Focus (25m)</button>
+          <button class="secondary mode-btn" data-mins="5" data-kind="break">Short Break (5m)</button>
+          <button class="secondary mode-btn" data-mins="15" data-kind="break">Long Break (15m)</button>
+        </div>
+        <div class="timer-display" id="timer-display">25:00</div>
+        <div class="row" style="justify-content:center;">
+          <button id="btn-start">Start</button>
+          <button id="btn-pause" class="secondary">Pause</button>
+          <button id="btn-reset" class="danger">Reset</button>
+        </div>
+        <p class="muted" style="margin-top:14px;">Completed focus sessions are counted on the Stats page.</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
