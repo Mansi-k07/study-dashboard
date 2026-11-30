@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#111412" />
   <title>Study Studio — Profile</title>
-  <link rel="stylesheet" href="style.css?v=1" />
-  <script src="app.js?v=1" defer></script>
+  <link rel="stylesheet" href="style.css?v=2" />
+  <script src="app.js?v=2" defer></script>
 </head>
 <body data-page="profile">
   <div class="ambient" aria-hidden="true">
@@ -19,6 +19,29 @@
     <div id="shell"></div>
 
     <main class="page">
+      <div class="card">
+        <h2>Account</h2>
+        <div id="auth-logged-out">
+          <p class="muted">Cloud sync ke liye login karo ya naya account banao.</p>
+          <div class="row" style="margin-top:12px;">
+            <input type="email" id="auth-email" placeholder="Email" autocomplete="email" style="flex:1; min-width:200px;" />
+            <input type="password" id="auth-password" placeholder="Password (min 6 chars)" autocomplete="current-password" style="flex:1; min-width:200px;" />
+          </div>
+          <div class="row" style="margin-top:12px;">
+            <button id="btn-login">Log In</button>
+            <button id="btn-signup" class="secondary">Sign Up</button>
+            <button id="btn-forgot" class="secondary" type="button">Forgot password?</button>
+          </div>
+        </div>
+        <div id="auth-logged-in" class="hidden">
+          <div class="row">
+            <span class="pill" id="user-label"></span>
+            <button id="btn-sync-now" class="secondary">Sync Now</button>
+            <button id="btn-logout" class="danger">Log Out</button>
+          </div>
+        </div>
+      </div>
+
       <div class="card">
         <h2>Profile</h2>
         <p class="muted" id="profile-email">Not logged in</p>

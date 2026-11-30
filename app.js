@@ -200,18 +200,6 @@ function buildShell() {
   host.innerHTML =
     '<header class="card topbar">' +
       '<div><h1>Study Studio</h1><p class="muted" id="sync-status">Local mode ready</p></div>' +
-      '<div id="auth-logged-out" class="row">' +
-        '<input type="email" id="auth-email" placeholder="Email" autocomplete="email" />' +
-        '<input type="password" id="auth-password" placeholder="Password (min 6 chars)" autocomplete="current-password" />' +
-        '<button id="btn-login">Log In</button>' +
-        '<button id="btn-signup" class="secondary">Sign Up</button>' +
-        '<button id="btn-forgot" class="secondary" type="button">Forgot?</button>' +
-      '</div>' +
-      '<div id="auth-logged-in" class="row hidden">' +
-        '<span class="pill" id="user-label"></span>' +
-        '<button id="btn-sync-now" class="secondary">Sync Now</button>' +
-        '<button id="btn-logout" class="danger">Log Out</button>' +
-      '</div>' +
     '</header>' +
     '<nav class="nav-bar" aria-label="Dashboard pages">' + navHtml + '</nav>';
 }
